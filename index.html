@@ -1,1 +1,628 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel MC | Official Website</title>
+<meta name="description" content="Welcome to Pixel MC. Play, explore, compete and enjoy.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#ff2445;
+  --pink:#ff7798;
+  --white:#fff;
+  --muted:#c2bdcb;
+  --glass:rgba(12,10,22,.72);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#080810;color:white;
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+/* CINEMATIC BACKGROUND */
+.background{
+  position:fixed;inset:0;z-index:-5;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 78%,#713047 0%,transparent 35%),
+    linear-gradient(180deg,#080b1c 0%,#171b37 42%,#42273f 72%,#0a101c 100%);
+  animation:nightGlow 9s ease-in-out infinite alternate;
+}
+@keyframes nightGlow{
+  from{filter:brightness(.85)}
+  to{filter:brightness(1.12)}
+}
+.moon{
+  position:absolute;top:12%;right:17%;
+  width:95px;height:95px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,#f3d9ee 65%,#c6a9d7);
+  box-shadow:0 0 35px #e9c9ff99,0 0 100px #b99bff55;
+  animation:moonFloat 7s ease-in-out infinite alternate;
+}
+@keyframes moonFloat{to{transform:translateY(-12px)}}
+.stars{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%,white,transparent),
+    radial-gradient(2px 2px at 55% 14%,white,transparent),
+    radial-gradient(2px 2px at 83% 29%,white,transparent),
+    radial-gradient(1px 1px at 40% 32%,white,transparent),
+    radial-gradient(2px 2px at 70% 9%,white,transparent);
+  background-size:210px 160px;
+  animation:twinkle 5s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.35}}
+.sunset{
+  position:absolute;bottom:18%;left:17%;
+  width:65%;height:180px;
+  background:#e94b72;filter:blur(100px);opacity:.22;
+}
+.cloud{
+  position:absolute;width:180px;height:20px;
+  background:#a9a1c9;opacity:.12;
+  box-shadow:30px -15px #a9a1c9,65px 0 #a9a1c9,100px -10px #a9a1c9;
+  animation:cloudMove 55s linear infinite;
+}
+.cloud.one{top:24%;left:-250px}
+.cloud.two{top:39%;left:-350px;animation-delay:-25s}
+@keyframes cloudMove{to{transform:translateX(145vw)}}
+
+.mountain-back{
+  position:absolute;bottom:13%;left:-10%;width:120%;height:45%;
+  background:#22253d;
+  clip-path:polygon(0 100%,0 65%,13% 35%,24% 65%,39% 8%,55% 65%,70% 20%,86% 65%,100% 25%,100% 100%);
+}
+.mountain-front{
+  position:absolute;bottom:10%;left:-10%;width:120%;height:33%;
+  background:linear-gradient(120deg,#101b2b,#202039 50%,#101b2b);
+  clip-path:polygon(0 100%,0 48%,15% 12%,28% 66%,45% 20%,62% 70%,80% 10%,100% 55%,100% 100%);
+}
+.water{
+  position:absolute;bottom:0;width:100%;height:18%;
+  background:linear-gradient(180deg,#25203c,#080d18);
+  border-top:1px solid #ff789255;
+}
+.water:after{
+  content:"";position:absolute;top:15%;left:30%;
+  width:40%;height:100%;
+  background:linear-gradient(180deg,#ff667755,transparent);
+  filter:blur(25px);
+}
+.hill{
+  position:absolute;bottom:13%;width:220px;height:160px;
+  background:#101b20;border-radius:50% 50% 0 0;opacity:.9;
+}
+.hill.left{left:-80px}
+.hill.right{right:-80px}
+.cherry{
+  position:absolute;top:-20px;width:14px;height:65%;
+  background:#211720;
+}
+.cherry:before{
+  content:"";position:absolute;top:0;left:-90px;
+  width:180px;height:120px;border-radius:50%;
+  background:radial-gradient(ellipse,#b72b61 0 30%,#762449 60%,transparent 72%);
+  filter:drop-shadow(0 0 15px #f32b7055);
+}
+.cherry.left{left:5%}
+.cherry.right{right:6%;transform:scale(.8)}
+.shade{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(90deg,#070810aa,#08091433 50%,#070810aa),
+  linear-gradient(0deg,#080810 0%,transparent 50%,#08081055);
+}
+
+/* FLOATING PETALS */
+.particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.petal{
+  position:absolute;top:-20px;width:7px;height:10px;
+  border-radius:80% 0 80% 0;background:#ff6b9d;
+  box-shadow:0 0 9px #ff3e75;
+  opacity:.7;animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translate3d(100px,110vh,0) rotate(650deg);opacity:0}
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:20;
+  padding:17px 5%;display:flex;align-items:center;
+  justify-content:space-between;
+  background:#080810b8;border-bottom:1px solid #ffffff14;
+  backdrop-filter:blur(18px);
+}
+.brand{
+  font-family:'Great Vibes',cursive;font-size:36px;
+  color:var(--red);
+  animation:logoGlow 2s ease-in-out infinite alternate;
+  white-space:nowrap;
+}
+.brand span{color:#ff7895}
+@keyframes logoGlow{
+  from{text-shadow:0 0 5px #ff2445,0 0 12px #ff244566}
+  to{text-shadow:0 0 12px #ff2445,0 0 30px #ff2445,0 0 50px #ff244588}
+}
+.links{display:flex;gap:25px;align-items:center}
+.links a{
+  font-size:13px;color:#ddd;position:relative;
+  transition:.35s;
+}
+.links a:hover{color:var(--red);transform:translateY(-3px);text-shadow:0 0 12px #ff2445}
+.links a:after{
+  content:"";position:absolute;bottom:-7px;left:0;
+  width:0;height:2px;background:var(--red);transition:.35s;
+}
+.links a:hover:after{width:100%}
+.nav-join{
+  border:1px solid var(--red);border-radius:30px;
+  padding:10px 20px;font-size:12px;
+  box-shadow:0 0 18px #ff244533;transition:.3s;
+}
+.nav-join:hover{background:var(--red);transform:translateY(-3px)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+
+/* HERO */
+.hero{
+  min-height:100vh;padding:145px 20px 75px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
+}
+.eyebrow{
+  color:#ff9aaa;font-size:11px;letter-spacing:5px;
+  text-transform:uppercase;animation:up .9s both;
+}
+.hero h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(80px,13vw,150px);
+  line-height:1.02;font-weight:400;margin:22px 0 5px;
+  text-shadow:0 0 28px #fff3,0 0 65px #ff244555;
+  animation:titleGlow 3s ease-in-out infinite alternate;
+}
+.hero h1 span{color:var(--red)}
+@keyframes titleGlow{
+  from{text-shadow:0 0 15px #ff244533}
+  to{text-shadow:0 0 35px #ff244599}
+}
+.subtitle{font-size:12px;letter-spacing:6px;margin:12px 0 20px}
+.hero p{
+  max-width:590px;color:#c7c1d0;
+  font-size:15px;line-height:1.9;
+}
+.actions{
+  display:flex;gap:14px;justify-content:center;
+  flex-wrap:wrap;margin:30px 0 25px;
+}
+.btn{
+  border-radius:30px;padding:14px 26px;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  transition:.35s;
+}
+.btn-red{
+  color:white;background:linear-gradient(110deg,#ff2445,#b90032);
+  box-shadow:0 0 25px #ff244566;border:1px solid #ff657b;
+}
+.btn-glass{
+  background:#ffffff10;color:white;
+  border:1px solid #ffffff55;backdrop-filter:blur(10px);
+}
+.btn:hover{
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 0 30px #ff244588;
+}
+.ip-panel{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid #ff345d88;background:#080810b9;
+  border-radius:12px;padding:12px 14px 12px 20px;
+  box-shadow:0 0 30px #ff244522;backdrop-filter:blur(12px);
+}
+.ip-text{font-size:14px;font-weight:600;letter-spacing:.5px}
+.copy{
+  border:0;background:var(--red);color:white;
+  border-radius:8px;padding:10px 15px;font-size:12px;
+  transition:.3s;
+}
+.copy:hover{transform:scale(1.06);box-shadow:0 0 20px #ff2445}
+.server-label{font-size:11px;color:#8df2ae;margin-top:14px}
+.server-label i{
+  display:inline-block;width:7px;height:7px;
+  background:#53e98a;border-radius:50%;margin-right:7px;
+  box-shadow:0 0 10px #53e98a;
+}
+.scroll-hint{
+  margin-top:48px;color:#aaa;font-size:10px;
+  letter-spacing:4px;animation:bob 2s infinite;
+}
+@keyframes bob{50%{transform:translateY(8px)}}
+@keyframes up{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* SECTIONS */
+.section{
+  padding:90px 7%;
+  background:linear-gradient(180deg,#08081000,#080810ee 15%,#080810ee 85%,#08081000);
+}
+.heading{text-align:center;margin-bottom:42px}
+.heading small{color:var(--red);letter-spacing:4px;font-size:10px}
+.heading h2{font-size:clamp(28px,5vw,42px);margin-top:12px}
+.heading h2 span{color:var(--red)}
+.heading p{color:var(--muted);font-size:13px;margin-top:10px}
+.grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:17px;max-width:1150px;margin:auto;
+}
+.card{
+  padding:26px 22px;
+  background:linear-gradient(145deg,#ffffff12,#ffffff05);
+  border:1px solid #ffffff1c;border-radius:15px;
+  backdrop-filter:blur(14px);transition:.4s;
+  position:relative;overflow:hidden;
+}
+.card:before{
+  content:"";position:absolute;top:0;left:-100%;
+  width:100%;height:2px;background:var(--red);transition:.5s;
+}
+.card:hover:before{left:0}
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  border-color:#ff345d;box-shadow:0 12px 35px #ff244533;
+}
+.card-icon{font-size:30px;color:var(--red);margin-bottom:17px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{font-size:12px;line-height:1.8;color:var(--muted)}
+
+/* ABOUT */
+.about-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:45px;max-width:1100px;margin:auto;align-items:center;
+}
+.about-art{
+  min-height:310px;border-radius:18px;overflow:hidden;
+  border:1px solid #ff345d77;
+  background:
+    linear-gradient(0deg,#080810aa,transparent),
+    radial-gradient(ellipse at 50% 80%,#ff4e7c66,transparent 55%),
+    linear-gradient(145deg,#151b36,#3b2343 55%,#101a2a);
+  box-shadow:0 0 35px #ff244522;
+  display:flex;align-items:center;justify-content:center;
+}
+.art-caption{
+  font-family:'Great Vibes',cursive;font-size:65px;
+  text-shadow:0 3px 15px #000;
+}
+.about-copy small{color:var(--red);letter-spacing:3px;font-size:11px}
+.about-copy h2{font-size:34px;margin:14px 0}
+.about-copy h2 span{color:var(--red)}
+.about-copy p{color:var(--muted);font-size:14px;line-height:2;margin-bottom:22px}
+
+/* RULES */
+.rules{max-width:800px;margin:auto}
+.rule{
+  display:flex;gap:17px;align-items:center;
+  padding:17px 20px;margin-bottom:10px;
+  background:#ffffff09;border:1px solid #ffffff12;
+  border-radius:10px;color:#ddd;font-size:13px;
+  transition:.3s;
+}
+.rule:hover{border-color:#ff345d;transform:translateX(5px)}
+.rule b{color:var(--red);font-size:12px}
+
+/* JOIN */
+.join-box{
+  max-width:720px;margin:auto;text-align:center;
+  padding:40px 20px;border:1px solid #ff345d66;
+  border-radius:18px;background:#0c0a14cc;
+  box-shadow:0 0 45px #ff24451c;
+}
+.join-box h2{font-size:30px;margin:17px 0}
+.join-box p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:23px}
+
+/* FOOTER */
+footer{
+  padding:35px 7%;background:#05050b;
+  border-top:1px solid #ff244533;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+footer .brand{font-size:30px}
+footer p{font-size:11px;color:#85818e}
+.social{display:flex;gap:17px}
+.social a{font-size:12px;color:#ccc;transition:.2s}
+.social a:hover{color:var(--red)}
+
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .about-wrap{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .navbar{padding:13px 5%}
+  .menu{display:block}
+  .links{
+    display:none;position:absolute;top:65px;left:0;
+    width:100%;padding:25px;background:#090912f5;
+    flex-direction:column;gap:22px;
+    border-bottom:1px solid #ff244533;
+  }
+  .links.open{display:flex}
+  .nav-join{display:none}
+  .hero{padding-top:125px}
+  .hero h1{font-size:82px}
+  .subtitle{font-size:9px;letter-spacing:3px}
+  .hero p{font-size:13px}
+  .ip-panel{gap:8px;padding:10px}
+  .ip-text{font-size:11px}
+  .section{padding:70px 6%}
+  .grid{grid-template-columns:1fr}
+  .about-art{min-height:220px}
+  .about-copy h2{font-size:28px}
+  footer{justify-content:center;text-align:center;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="sunset"></div>
+  <div class="cloud one"></div>
+  <div class="cloud two"></div>
+  <div class="mountain-back"></div>
+  <div class="mountain-front"></div>
+  <div class="hill left"></div>
+  <div class="hill right"></div>
+  <div class="cherry left"></div>
+  <div class="cherry right"></div>
+  <div class="water"></div>
+</div>
+
+<div class="shade"></div>
+<div class="particles" id="particles"></div>
+
+<nav class="navbar">
+  <a class="brand" href="#home">Pixyyy <span>♡</span></a>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+
+  <div class="links" id="links">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#features" onclick="toggleMenu()">Game Modes</a>
+    <a href="#rules" onclick="toggleMenu()">Rules</a>
+    <a href="#staff" onclick="toggleMenu()">Staff</a>
+    <a href="#join" onclick="toggleMenu()">Discord</a>
+  </div>
+
+  <a class="nav-join" href="#join">Join Now ↗</a>
+</nav>
+
+<header class="hero" id="home">
+  <div class="eyebrow">✦ Welcome to a new adventure ✦</div>
+
+  <h1>Pixel <span>MC</span></h1>
+
+  <div class="subtitle">PLAY · EXPLORE · COMPETE · ENJOY</div>
+
+  <p>
+    A place where dreams build, friends stay
+    and adventures never end. Come create
+    unforgettable memories with us.
+  </p>
+
+  <div class="actions">
+    <a href="#join" class="btn btn-red">JOIN THE SERVER ↗</a>
+    <a href="#about" class="btn btn-glass">EXPLORE MORE ↓</a>
+  </div>
+
+  <div class="ip-panel">
+    <span class="ip-text" id="serverIP">pixelmc-network.mchs.gg</span>
+    <button class="copy" onclick="copyIP()">COPY IP</button>
+  </div>
+
+  <div class="server-label"><i></i> SERVER ADDRESS</div>
+  <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+</header>
+
+<section class="section" id="features">
+  <div class="heading reveal">
+    <small>DISCOVER THE EXPERIENCE</small>
+    <h2>Explore <span>Our World</span></h2>
+    <p>Choose your adventure and make it unforgettable.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card reveal">
+      <div class="card-icon">⚔</div>
+      <h3>PvP Arena</h3>
+      <p>Test your skills, challenge other players and enjoy competitive battles.</p>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">♛</div>
+      <h3>Survival</h3>
+      <p>Build your world, explore new places and create your own adventure.</p>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">✦</div>
+      <h3>Community</h3>
+      <p>Meet new people, make friends and become part of our community.</p>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">◇</div>
+      <h3>Events</h3>
+      <p>Enjoy exciting activities and memorable moments with other players.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-wrap">
+    <div class="about-art reveal">
+      <div class="art-caption">Your Adventure</div>
+    </div>
+    <div class="about-copy reveal">
+      <small>✦ ABOUT PIXEL MC</small>
+      <h2>Welcome to <span>Pixel MC</span></h2>
+      <p>
+        Pixel MC is a community built for players who love
+        adventure, creativity and competition. Join us,
+        discover new experiences and become part of something special.
+      </p>
+      <a href="#join" class="btn btn-red">DISCOVER MORE ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <div class="heading reveal">
+    <small>PLAY FAIR · STAY RESPECTFUL</small>
+    <h2>Community <span>Rules</span></h2>
+    <p>A better community starts with respect.</p>
+  </div>
+
+  <div class="rules reveal">
+    <div class="rule"><b>01</b> Respect all players and staff members.</div>
+    <div class="rule"><b>02</b> No cheating, hacking or unfair advantages.</div>
+    <div class="rule"><b>03</b> Do not spam or advertise without permission.</div>
+    <div class="rule"><b>04</b> Keep chat friendly and appropriate.</div>
+    <div class="rule"><b>05</b> Follow the server rules and staff instructions.</div>
+  </div>
+</section>
+
+<section class="section" id="staff">
+  <div class="heading reveal">
+    <small>THE PEOPLE BEHIND THE SERVER</small>
+    <h2>Our <span>Team</span></h2>
+    <p>Meet the people who help keep our community welcoming.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card reveal">
+      <div class="card-icon">♛</div>
+      <h3>Owner</h3>
+      <p>Network management</p>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">✦</div>
+      <h3>Admin</h3>
+      <p>Community support</p>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">◇</div>
+      <h3>Moderator</h3>
+      <p>Keeping the community friendly</p>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">♡</div>
+      <h3>Community</h3>
+      <p>Made better by its players</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="join">
+  <div class="join-box reveal">
+    <div class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</div>
+    <h2>Become Part of <span style="color:#ff2445">Pixel MC</span></h2>
+    <p>
+      Join the server, explore the world and meet the community.
+      We look forward to seeing you in-game.
+    </p>
+    <button class="btn btn-red" onclick="copyIP()">COPY SERVER IP</button>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="#home">Pixyyy <span>♡</span></a>
+  <p>© 2026 Pixel MC. All rights reserved.</p>
+  <div class="social">
+    <a href="#join">Discord</a>
+    <a href="#home">Home</a>
+    <a href="#rules">Rules</a>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('links').classList.toggle('open');
+}
+
+function copyIP(){
+  const ip=document.getElementById('serverIP').textContent;
+  const button=document.querySelector('.copy');
+
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(ip).then(()=>{
+      button.textContent='COPIED ✓';
+      setTimeout(()=>button.textContent='COPY IP',1800);
+    }).catch(()=>fallbackCopy(ip,button));
+  }else{
+    fallbackCopy(ip,button);
+  }
+}
+
+function fallbackCopy(ip,button){
+  const area=document.createElement('textarea');
+  area.value=ip;
+  document.body.appendChild(area);
+  area.select();
+  try{
+    document.execCommand('copy');
+    button.textContent='COPIED ✓';
+  }catch(e){
+    alert('Server IP: '+ip);
+  }
+  area.remove();
+  setTimeout(()=>button.textContent='COPY IP',1800);
+}
+
+// Animated floating petals
+const particleArea=document.getElementById('particles');
+for(let i=0;i<28;i++){
+  const petal=document.createElement('span');
+  petal.className='petal';
+  petal.style.left=Math.random()*100+'%';
+  petal.style.animationDuration=(9+Math.random()*12)+'s';
+  petal.style.animationDelay=(-Math.random()*20)+'s';
+  petal.style.opacity=.25+Math.random()*.65;
+  particleArea.appendChild(petal);
+}
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+      </html>
+
